@@ -1,0 +1,1981 @@
+{
+  "strategy_1": {
+    "strategy_name": "车主发路线四合一录音授权",
+    "strategy_id": "strategy_1",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.user.record_authorization_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.record_authorization_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.driver.user.record_authorization_status != '1' && ufs.driver.beatles.record_authorization_status != '1')",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600005,
+          "priority": 0,
+          "strategy_id": "strategy_1",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": "{\"strategy_only\":\"record_authorization_status\"}"
+        }
+      }
+    ]
+  },
+  "strategy_2": {
+    "strategy_name": "车主发路线四合一安全须知",
+    "strategy_id": "strategy_2",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.user.safety_known_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.safety_known_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.driver.user.safety_known_status != '1' && ufs.driver.beatles.safety_known_status != '1' )",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600005,
+          "priority": 0,
+          "strategy_id": "strategy_2",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": "{\"strategy_only\":\"safety_known_status\"}"
+        }
+      }
+    ]
+  },
+  "strategy_3": {
+    "strategy_name": "车主发路线四合一行程自动录音授权",
+    "strategy_id": "strategy_3",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.user.record_protect_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.driver.user.record_protect_status != '1')",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600005,
+          "priority": 0,
+          "strategy_id": "strategy_3",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": "{\"strategy_only\":\"record_protect_status\"}"
+        }
+      }
+    ]
+  },
+  "strategy_4": {
+    "strategy_name": "车主到达乘客起点-麦克风权限校验-强制场景",
+    "strategy_id": "strategy_4",
+    "rules": [
+      {
+        "data_source": "dos",
+        "comparator": ">=",
+        "feature_key": "departure_time_hour",
+        "value": "20",
+        "value_type": "int",
+        "rule_type": 2,
+        "handlers": "DosDepartureHourHandler"
+      },
+      {
+        "data_source": "dos",
+        "comparator": "<",
+        "feature_key": "departure_time_hour",
+        "value": "4",
+        "rule_type": 2,
+        "handlers": "DosDepartureHourHandler"
+      },
+      {
+        "data_source": "dos",
+        "comparator": ">=",
+        "feature_key": "start_dest_distance",
+        "value": "30000",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "req",
+        "comparator": "in",
+        "feature_key": "common_params.access_key_id",
+        "value_type": "int",
+        "value": "1",
+        "rule_type": 1
+      },
+      {
+        "data_source": "req",
+        "comparator": "!=",
+        "feature_key": "mic_status",
+        "value_type": "string",
+        "value": "",
+        "rule_type": 1
+      },
+      {
+        "expression": "req.common_params.access_key_id in (1,2) && req.mic_status != 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "录音不完整，将暂停车主账号服务",
+          "msg": "系统检测到麦克风权限异常，请立即设置",
+          "btn_right": "去设置",
+          "right_type": "open_mic",
+          "code": 600004,
+          "priority": 0,
+          "strategy_id": "strategy_4",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_5": {
+    "strategy_name": "车主发路线录音处置弱教育_次数1-4_未全程开端",
+    "strategy_id": "strategy_5",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "in",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status in ('1','2','3','4') && ufs.driver.beatles.audio_complete_not_open_app_rate >= 0.3",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_5",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=1&button_type=close_page",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_8": {
+    "strategy_name": "乘客支付-录音授权",
+    "strategy_id": "strategy_8",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.user.record_authorization_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.beatles.record_authorization_status_new",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.passenger.user.record_authorization_status == '' && ufs.passenger.beatles.record_authorization_status_new == '')",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_8",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_record/",
+          "other_data": "{\"strategy_only\":\"record_authorization_status\"}"
+        }
+      }
+    ]
+  },
+  "strategy_9": {
+    "strategy_name": "车主发路线录音处置弱教育_次数1-4_无麦克风权限",
+    "strategy_id": "strategy_9",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "in",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "2",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status in ('1','2','3','4') && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_upload_trouble_report == 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_9",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=2&button_type=open_mic",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_10": {
+    "strategy_name": "车主发路线录音处置弱教育_次数1-4_其他_输出",
+    "strategy_id": "strategy_10",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "in",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "!=",
+        "feature_key": "train_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status in ('1','2','3','4') && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_upload_trouble_report != 2 && train.train_status != 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_10",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=3&button_type=open_url&course_id=50056218&button_url={{train.open.delivery.button_url}}",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_11": {
+    "strategy_name": "车主发路线录音处置弱教育_次数1-4_其他_修改特征",
+    "strategy_id": "strategy_11",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "in",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "==",
+        "feature_key": "train_status",
+        "value": 2,
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status in ('1','2','3','4') && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_upload_trouble_report != 2 && train.train_status == 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_12": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率<0.4_未全程开端",
+    "strategy_id": "strategy_12",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.1",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate >= 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate < 0.4",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_12",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=1&button_type=close_page",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_13": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率<0.4_无麦克风权限",
+    "strategy_id": "strategy_13",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "2",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate < 0.4 && ufs.driver.beatles.audio_upload_trouble_report == '2'",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_13",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=2&button_type=open_mic",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_14": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率<0.4_其他_输出",
+    "strategy_id": "strategy_14",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "!=",
+        "feature_key": "train_status",
+        "value": 2,
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate < 0.4 && ufs.driver.beatles.audio_upload_trouble_report != 2 && train.train_status != 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_14",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=3&button_type=open_url&course_id=50056218&button_url={{train.open.delivery.button_url}}",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_15": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率<0.4_其他_修改特征",
+    "strategy_id": "strategy_15",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "==",
+        "feature_key": "train_status",
+        "value": 2,
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate < 0.4 && ufs.driver.beatles.audio_upload_trouble_report != 2 && train.train_status == 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_16": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率>=0.4_未全程开端",
+    "strategy_id": "strategy_16",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate >= 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate >= 0.4",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_16",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=1&button_type=close_page",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_17": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率>0.4_无麦克风权限",
+    "strategy_id": "strategy_17",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "2",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate >= 0.4 && ufs.driver.beatles.audio_upload_trouble_report == '2'",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_17",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=2&button_type=open_mic",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_18": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率>=0.4_其他",
+    "strategy_id": "strategy_18",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "!=",
+        "feature_key": "train_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate >= 0.4 && ufs.driver.beatles.audio_upload_trouble_report != '2' && train.train_status != 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_18",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_intercept/?edu_type=3&button_type=open_url&course_id=50056218&button_url={{train.open.delivery.button_url}}",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_19": {
+    "strategy_name": "车主发路线录音处置弱教育_次数5_订单率>=0.4_其他_修改特征",
+    "strategy_id": "strategy_19",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.audio_complete_need_block_status",
+        "value": "5",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "driver.beatles.audio_complete_not_open_app_rate",
+        "value": "0.2",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": ">=",
+        "feature_key": "driver.beatles.audio_complete_bug_audio_order_rate",
+        "value": "0.4",
+        "value_type": "float",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "driver.beatles.audio_upload_trouble_report",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "train",
+        "comparator": "==",
+        "feature_key": "train_status",
+        "value": "2",
+        "value_type": "int",
+        "rule_params": "{\"course_id\":\"50056218\"}",
+        "rule_type": 2,
+        "handlers": "TrainValueHandler"
+      },
+      {
+        "expression": "ufs.driver.beatles.audio_complete_need_block_status == '5' && ufs.driver.beatles.audio_complete_not_open_app_rate < 0.3 && ufs.driver.beatles.audio_complete_bug_audio_order_rate >= 0.4 && ufs.driver.beatles.audio_upload_trouble_report != 2 && train.train_status == 2",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 1,
+          "operator_key": "beatles.audio_complete_need_block_status",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_20": {
+    "strategy_name": "车主发路线-网约车同步封禁",
+    "strategy_id": "strategy_20",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_20",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_21": {
+    "strategy_name": "车主注册-网约车同步封禁",
+    "strategy_id": "strategy_21",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "无法注册",
+          "msg": "系统检测到你的账号在滴滴平台有违规记录，无法注册为顺风车车主",
+          "btn_right": "我知道了",
+          "right_type": "",
+          "code": 600004,
+          "priority": 0,
+          "strategy_id": "strategy_21",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": ""
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_22": {
+    "strategy_name": "车主发路线-借贷协议授权",
+    "strategy_id": "strategy_22",
+    "is_force": "false",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.borrow_finish_order_select",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.borrow_finish_order_select_batch_3",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.borrow_finish_order_select_batch_4",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.borrow_finish_order_select_batch_5",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.borrow_finish_order_select_batch_6",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.user.borrwow_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "((ufs.driver.beatles.borrow_finish_order_select != \"\" || ufs.driver.beatles.borrow_finish_order_select_batch_3 != \"\" || ufs.driver.beatles.borrow_finish_order_select_batch_4 != \"\" || ufs.driver.beatles.borrow_finish_order_select_batch_5 != \"\" || ufs.driver.beatles.borrow_finish_order_select_batch_6 != \"\") && ufs.driver.user.borrwow_status == \"\")",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_22",
+          "intercept_status": true,
+          "prompt_url": "https://safe.xiaojukeji.com/sfc_loan_agreement/",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_calling_order_scene_1002": {
+    "strategy_name": "深夜抢劫模型实名认证-呼单拦截",
+    "strategy_id": "strategy_calling_order_scene_1002",
+    "is_force": "false",
+    "rules": [
+      {
+        "expression": "fs.passenger.DuseOrderRemoteRatioFromExtraInfo<0.3 && fs.passenger.platformGenderFeature > -1 && fs.passenger.PassengerSeriesCancelMax >= 2 && (sys.time.hour >= 23 || sys.time.hour <=6)",
+        "rule_type": 0
+      },
+      {
+        "data_source": "passenger",
+        "comparator": "!=",
+        "feature_key": "auth_state",
+        "value": "nil",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "sys",
+        "comparator": ">=",
+        "feature_key": "time.hour",
+        "value": "23:00",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "fs",
+        "comparator": "<=",
+        "feature_key": "passenger.DuseOrderRemoteRatioFromExtraInfo",
+        "value": "0.3",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "fs",
+        "comparator": ">",
+        "feature_key": "passenger.platformGenderFeature",
+        "value": "-1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "fs",
+        "comparator": ">=",
+        "feature_key": "passenger.PassengerSeriesCancelMax",
+        "value": "2",
+        "value_type": "string",
+        "rule_type": 1
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 3,
+        "content": {
+          "operator_type": 3,
+          "operator_key": "RealNameAuthHandler",
+          "operator_value": ""
+        }
+      }
+    ]
+  },
+  "strategy_25": {
+    "strategy_name": "车主邀请成功-新车主教育",
+    "strategy_id": "strategy_25",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "ufsHander",
+        "comparator": "==",
+        "feature_key": "td_finish_ord_cn",
+        "value": "",
+        "value_type": "int",
+        "rule_type": 2,
+        "handlers": "UfsUid2PidHandler"
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.td_finish_ord_cnt",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.new_edu_finish_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "driver.beatles.new_edu_flag_status",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufsHander.td_finish_ord_cn == 0 || ufs.driver.beatles.new_edu_flag_status != '') && ufs.driver.beatles.new_edu_finish_status == ''",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "文明接单 安全出行",
+          "msg": "言行有分寸 顺风“三避免”",
+          "img_url": "https://dpubstatic.udache.com/static/dpubimg/XB9Jd1AW4C8imeqejTOlb_IMG_3782.JPG",
+          "priority": 0,
+          "strategy_id": "strategy_25",
+          "intercept_status": true,
+          "confirm_btn": {
+            "text": "我知道了",
+            "type": "close",
+            "timer": 5,
+            "default_timer_report": 180,
+            "params": {
+              "report_key": "strategy_25",
+              "report_value": "1"
+            }
+          }
+        }
+      },
+      {
+        "action_type": 1,
+        "content": {
+          "operator_type": 3,
+          "operator_key": "beatles.new_edu_flag_status",
+          "operator_value": "1",
+          "domain": ""
+        }
+      }
+    ]
+  },
+  "initiate_invitation_strategy_26": {
+    "strategy_name": "司机邀约乘客-网约车同步封禁",
+    "strategy_id": "initiate_invitation_strategy_26",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "initiate_invitation_strategy_26",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "sfc_passenger_confirm_get_on_car": {
+    "strategy_name": "乘客点击上车-感知拦截弹窗",
+    "strategy_id": "sfc_passenger_confirm_get_on_car",
+    "is_force": "false",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "order.beatles.passenger_confirm_get_on_car",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "orderId",
+        "comparator": "==",
+        "feature_key": "",
+        "value": "",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "passenger.user.record_protect_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "versionControl",
+        "comparator": "==",
+        "feature_key": "sfc_passenger_confirm_get_on_car",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "abMaster",
+        "comparator": "==",
+        "feature_key": "safety_passenger_voice_recording_2.treatment_group",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.user.record_authorization_status_v2",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "passenger.user.sfc_new_record_protocol_popup_fre",
+        "value": "6",
+        "value_type": "int",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "passenger.user.record_protect_not_open_temporarily_flag",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "redis",
+        "comparator": "!=",
+        "feature_key": "exist.sfc_passenger_record_protect_popup_week.uid",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.order.beatles.passenger_confirm_get_on_car == '' && !(ufs.passenger.user.record_protect_status != '1' && versionControl.sfc_passenger_confirm_get_on_car == '1' && (abMaster.safety_passenger_voice_recording_2.treatment_group == '1' || ufs.passenger.user.record_authorization_status_v2 == '1') && ufs.passenger.user.record_protect_not_open_temporarily_flag != '1' && ufs.passenger.user.sfc_new_record_protocol_popup_fre < 6 && redis.exist.sfc_passenger_record_protect_popup_week.uid != '1'))",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "interceptor_type": 3,
+          "back_ground_color": "#E7F3FF",
+          "casper_link": "onetravel://casper/dialogv2?card_id=na_sfc_psg_safe_dialog",
+          "title": "https://s3-gz01.didistatic.com/packages-mait/img/xvUgOWnuJb1725761250620.png",
+          "order_id": "{{orderId.high_order_id}}",
+          "sub_title": "",
+          "img_url": "https://s3-gz01.didistatic.com/packages-mait/img/5fzrXQOtl41725761580317.png",
+          "tips": [
+            "请后排落座，全程系好安全带",
+            "请注意文明沟通，不聊隐私话题",
+            "如遇安全问题，可在小蓝盾内一键向平台求助"
+          ],
+          "tipsIcon": "https://s3-gz01.didistatic.com/packages-mait/img/j8CSQQnvq71725761640595.png",
+          "functions": [
+            {
+              "icon": "https://s3-gz01.didistatic.com/packages-mait/img/7TeWDVQbsh1725761682791.png",
+              "icon_line_color": "#3EC450",
+              "title": "驾乘意外险",
+              "link_title": "去查看",
+              "link_arrow": "https://s3-gz01.didistatic.com/packages-mait/img/egDDWLMY7W1725761727144.png",
+              "status": 1,
+              "link_url": "https://v.didi.cn/ZQJmoOL",
+              "button_style": {
+                "text_color": "#666666",
+                "font_weight": "",
+                "background": ""
+              }
+            },
+            {
+              "icon": "https://s3-gz01.didistatic.com/packages-mait/img/7TeWDVQbsh1725761682791.png",
+              "icon_line_color": "#3EC450",
+              "title": "隐私号码保护",
+              "link_title": "去查看",
+              "link_arrow": "https://s3-gz01.didistatic.com/packages-mait/img/egDDWLMY7W1725761727144.png",
+              "status": 1,
+              "link_url": "https://s.didi.cn/rdTNK9",
+              "button_style": {
+                "text_color": "#666666",
+                "font_weight": "",
+                "background": ""
+              }
+            },
+            {
+              "icon": "https://s3-gz01.didistatic.com/packages-mait/img/7TeWDVQbsh1725761682791.png",
+              "icon_line_color": "#3EC450",
+              "title": "车主安全认证",
+              "link_title": "已认证",
+              "link_arrow": "https://s3-gz01.didistatic.com/packages-mait/img/egDDWLMY7W1725761727144.png",
+              "status": 1,
+              "link_url": "https://safe.xiaojukeji.com/sfc_driver_prove/index?oid={{orderId.encode_order_id}}",
+              "button_style": {
+                "text_color": "#666666",
+                "font_weight": "",
+                "background": ""
+              }
+            }
+          ],
+          "priority": 0,
+          "strategy_id": "sfc_passenger_confirm_get_on_car",
+          "intercept_status": true,
+          "confirm_btn": {
+            "text": "好的",
+            "type": "close",
+            "params": {
+              "report_key": "sfc_passenger_confirm_get_on_car",
+              "report_value": "1"
+            },
+            "button_style": {
+              "text_color": "#FFFFFF",
+              "font_weight": "bold",
+              "background": "#2E6EE6"
+            }
+          },
+          "omega_param": {
+            "click": {
+              "btn": {
+                "extension": {
+                  "btn_info": "{\"驾乘意外险\": \"去查看\", \"隐私号码保护\": \"去查看\",\"车主安全认证\": \"已认证\"}"
+                },
+                "name": "beat_p_safe_incar_pop_ck"
+              },
+              "text": {
+                "extension": {},
+                "name": "beat_p_safe_incar_pop_btn_ck"
+              }
+            },
+            "show": {
+              "extension": {
+                "btn_info": "{\"驾乘意外险\": \"去查看\", \"隐私号码保护\": \"去查看\",\"车主安全认证\": \"已认证\"}"
+              },
+              "name": "beat_p_safe_incar_pop_sw"
+            }
+          }
+        }
+      },
+      {
+        "action_type": 4,
+        "content": {
+          "operator_type": 3,
+          "operator_key": "beatles.passenger_confirm_get_on_car",
+          "operator_value": "1",
+          "domain": ""
+        }
+      }
+    ]
+  },
+  "strategy_27": {
+    "strategy_name": "车主首页-网约车同步封禁",
+    "strategy_id": "strategy_27",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_27",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_28": {
+    "strategy_name": "车主出发接乘客-网约车同步封禁",
+    "strategy_id": "strategy_28",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_28",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_29": {
+    "strategy_name": "车主听单-网约车同步封禁",
+    "strategy_id": "strategy_29",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_29",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_30": {
+    "strategy_name": "车主播单-网约车同步封禁",
+    "strategy_id": "strategy_30",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defensor",
+        "comparator": "!=",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "{\"product_id\":\"2\",\"namespace\":\"defensor_beatles\",\"conf_name\":\"defensor_beatles_punish\",\"key\":\"need_punish_rule_id\"}",
+        "rule_type": 2,
+        "handlers": "DefensorToBeatlesHandler"
+      },
+      {
+        "expression": "defensor.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_30",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": "{\"strategy_only\":\"driver_banned_status\"}"
+        }
+      },
+      {
+        "action_type": 2,
+        "content": {
+          "operator_type": 2,
+          "operator_key": "punish_departure_order",
+          "operator_value": "uid={{req.driver_id}}&time_stamp={{sys.time.timestamp}}"
+        }
+      }
+    ]
+  },
+  "strategy_31": {
+    "strategy_name": "乘客支付-网约车乘客同步封禁",
+    "strategy_id": "strategy_31",
+    "is_force": "true",
+    "rules": [
+      {
+        "data_source": "defender",
+        "comparator": "==",
+        "feature_key": "to_beatles_punish_status",
+        "value": "1",
+        "value_type": "int",
+        "rule_params": "",
+        "rule_type": 2,
+        "handlers": "DefenderToBeatlesHandler"
+      },
+      {
+        "expression": "defender.to_beatles_punish_status == 1",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "code": 600001,
+          "priority": 0,
+          "strategy_id": "strategy_31",
+          "intercept_status": true,
+          "prompt_url": "https://v.didi.cn/Kn216Yp",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_32": {
+    "strategy_name": "顺风车车主订单详情-蓝牙引导弹窗-非强制场景",
+    "strategy_id": "strategy_32",
+    "rules": [
+      {
+        "data_source": "popup",
+        "comparator": "==",
+        "feature_key": "sfc_driver_need_bluetooth_popup",
+        "value": "1",
+        "value_type": "int",
+        "rule_type": 2,
+        "handlers": "NeedPop"
+      },
+      {
+        "data_source": "req",
+        "comparator": "!=",
+        "feature_key": "bluetooth_status",
+        "value_type": "int",
+        "value": "3",
+        "rule_type": 1
+      },
+      {
+        "expression": "popup.sfc_driver_need_bluetooth_popup == 1 && req.bluetooth_status != 3",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "允许滴滴出行使用蓝牙权限",
+          "msg": "为更好守护司乘行程安全，平台将通过连接、扫描蓝牙设备以辅助核验出车车辆一致性，通过设备蓝牙信息，动态研判司机或乘客是否存在需要加强安全保护措施的情况。",
+          "btn_left": "取消",
+          "left_type": "",
+          "btn_right": "去设置",
+          "right_type": "open_setting",
+          "code": 600004,
+          "priority": 0,
+          "strategy_id": "strategy_32",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_33": {
+    "strategy_name": "顺风车乘客订单详情（NA端）-蓝牙引导弹窗-非强制场景",
+    "strategy_id": "strategy_33",
+    "rules": [
+      {
+        "data_source": "popup",
+        "comparator": "==",
+        "feature_key": "sfc_passenger_need_bluetooth_popup",
+        "value": "1",
+        "value_type": "int",
+        "rule_type": 2,
+        "handlers": "NeedPop"
+      },
+      {
+        "data_source": "req",
+        "comparator": "!=",
+        "feature_key": "bluetooth_status",
+        "value_type": "int",
+        "value": "3",
+        "rule_type": 1
+      },
+      {
+        "data_source": "req",
+        "comparator": "in",
+        "feature_key": "common_params.access_key_id",
+        "value_type": "int",
+        "value": "9",
+        "rule_type": 1
+      },
+      {
+        "expression": "popup.sfc_passenger_need_bluetooth_popup == 1 && req.bluetooth_status != 3 && !(req.common_params.access_key_id in (9,22,54,55))",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "滴滴出行请求使用您的蓝牙信息",
+          "msg": "用于辅助获取精准定位、单车开锁服务、连接蓝牙设备、搭乘地铁时手机与闸机通信传输，通过设备蓝牙信息动态研判是否存在需要加强安全保护措施的情况。",
+          "btn_left": "取消",
+          "left_type": "",
+          "btn_right": "去设置",
+          "right_type": "open_setting",
+          "code": 600004,
+          "priority": 0,
+          "strategy_id": "strategy_33",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_34": {
+    "strategy_name": "顺风车乘客订单详情（小程序）-蓝牙引导弹窗-非强制场景",
+    "strategy_id": "strategy_34",
+    "rules": [
+      {
+        "data_source": "popup",
+        "comparator": "==",
+        "feature_key": "sfc_passenger_need_bluetooth_popup",
+        "value": "1",
+        "value_type": "int",
+        "rule_type": 2,
+        "handlers": "NeedPop"
+      },
+      {
+        "data_source": "req",
+        "comparator": "!=",
+        "feature_key": "bluetooth_status",
+        "value_type": "int",
+        "value": "3",
+        "rule_type": 1
+      },
+      {
+        "data_source": "req",
+        "comparator": "in",
+        "feature_key": "common_params.access_key_id",
+        "value_type": "int",
+        "value": "9",
+        "rule_type": 1
+      },
+      {
+        "expression": "popup.sfc_passenger_need_bluetooth_popup == 1 && req.bluetooth_status != 3 && req.common_params.access_key_id in (9,22,54,55)",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "title": "请求获取蓝牙权限",
+          "msg": "开启后可帮助平台加强行程中对您的人身安全保护，通过设备蓝牙信息动态研判是否存在需要加强安全保护措施的情况，您可随时在设置中关闭权限。",
+          "btn_left": "取消",
+          "left_type": "",
+          "btn_right": "去设置",
+          "right_type": "open_setting",
+          "code": 600004,
+          "priority": 0,
+          "strategy_id": "strategy_34",
+          "intercept_status": true,
+          "prompt_url": "",
+          "other_data": ""
+        }
+      }
+    ]
+  },
+  "strategy_35": {
+    "strategy_name": "乘客发单-录音授权",
+    "strategy_id": "strategy_35",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "passenger.user.record_protect_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.user.record_authorization_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.beatles.record_authorization_status_new",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.user.record_authorization_status_v2",
+        "value": "0",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "versionControl",
+        "comparator": "==",
+        "feature_key": "strategy_35",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "abMaster",
+        "comparator": "==",
+        "feature_key": "safety_passenger_voice_recording.treatment_group",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.passenger.user.record_protect_status != '1' && (ufs.passenger.user.record_authorization_status == '1' || ufs.passenger.beatles.record_authorization_status_new == '1') && ufs.passenger.user.record_authorization_status_v2 == '0' && versionControl.strategy_35 == '1' && abMaster.safety_passenger_voice_recording.treatment_group == '1')",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "link_url": "https://page.udache.com/driver-activity-biz/baichuan-policy-agreement/index.html?mode=1&cnt_id=21092214045#/xpub",
+          "doc_id": 21092214045,
+          "name": "录音信息隐私保护协议"
+        }
+      }
+    ]
+  },
+  "strategy_36": {
+    "strategy_name": "开始计费后订单详情页-录音行程保护开启弹窗",
+    "strategy_id": "strategy_36",
+    "rules": [
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "passenger.user.record_protect_status",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "versionControl",
+        "comparator": "==",
+        "feature_key": "strategy_36",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "abMaster",
+        "comparator": "==",
+        "feature_key": "safety_passenger_voice_recording_2.treatment_group",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "==",
+        "feature_key": "passenger.user.record_authorization_status_v2",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "<",
+        "feature_key": "passenger.user.sfc_new_record_protocol_popup_fre",
+        "value": "6",
+        "value_type": "int",
+        "rule_type": 1
+      },
+      {
+        "data_source": "ufs",
+        "comparator": "!=",
+        "feature_key": "passenger.user.record_protect_not_open_temporarily_flag",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "data_source": "redis",
+        "comparator": "!=",
+        "feature_key": "exist.sfc_passenger_record_protect_popup_week.uid",
+        "value": "1",
+        "value_type": "string",
+        "rule_type": 1
+      },
+      {
+        "expression": "(ufs.passenger.user.record_protect_status != '1' && versionControl.strategy_36 == '1' && (abMaster.safety_passenger_voice_recording_2.treatment_group == '1' || ufs.passenger.user.record_authorization_status_v2 == '1') && ufs.passenger.user.record_protect_not_open_temporarily_flag != '1' && ufs.passenger.user.sfc_new_record_protocol_popup_fre < 6 && redis.exist.sfc_passenger_record_protect_popup_week.uid != '1')",
+        "rule_type": 0
+      }
+    ],
+    "actions": [
+      {
+        "action_type": 0,
+        "content": {
+          "top_back_ground_img_url": "https://s3-gz01.didistatic.com/packages-mait/img/LEBNYTAvqL1758006810972.png",
+          "tips": {
+            "title": "乘客行程录音保护",
+            "text": "为了更全面地保障您的权益，建议您开启本机录音功能，以便在需要时提供更充分的证据",
+            "jump_text": "查看{《录音信息收集及隐私保护协议》}",
+            "jump_link": "https://page.udache.com/driver-activity-biz/baichuan-policy-agreement/index.html?mode=1&cnt_id=21092214045#/xpub"
+          },
+          "strategy_id": "strategy_36",
+          "buttons": [
+            {
+              "text": "暂不开启",
+              "type": 0,
+              "action_type": "setRecordProtectStatus",
+              "params": {
+                "switch_status": "2",
+                "role": "1"
+              }
+            },
+            {
+              "text": "同意开启",
+              "type": 1,
+              "action_type": "setRecordProtectStatus",
+              "params": {
+                "switch_status": "1",
+                "role": "1"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "action_type": 0,
+        "content": "psgAudioRecordProtocol"
+      }
+    ]
+  }
+}

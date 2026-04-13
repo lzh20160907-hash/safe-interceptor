@@ -1,0 +1,347 @@
+{
+  "sfc": {
+    "product_id": "15",
+    "product_name": "顺风车",
+    "scenes": [
+      {
+        "scene_type": "sfc_driver_publish_load",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_1",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_1"
+            }
+          },
+          {
+            "strategy_id": "strategy_2",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_2"
+            }
+          },
+          {
+            "strategy_id": "strategy_3",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_3"
+            }
+          },
+          {
+            "strategy_id": "strategy_22",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_22"
+            }
+          },
+          {
+            "strategy_id": "strategy_5",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_5"
+            }
+          },
+          {
+            "strategy_id": "strategy_9",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_9"
+            }
+          },
+          {
+            "strategy_id": "strategy_10",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_10"
+            }
+          },
+          {
+            "strategy_id": "strategy_11",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_11"
+            }
+          },
+          {
+            "strategy_id": "strategy_12",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_12"
+            }
+          },
+          {
+            "strategy_id": "strategy_13",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_13"
+            }
+          },
+          {
+            "strategy_id": "strategy_14",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_14"
+            }
+          },
+          {
+            "strategy_id": "strategy_15",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_15"
+            }
+          },
+          {
+            "strategy_id": "strategy_16",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_16"
+            }
+          },
+          {
+            "strategy_id": "strategy_17",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_17"
+            }
+          },
+          {
+            "strategy_id": "strategy_18",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_18"
+            }
+          },
+          {
+            "strategy_id": "strategy_19",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_19"
+            }
+          },
+          {
+            "strategy_id": "strategy_20",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_20"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_pay",
+        "user_type": "2",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_31",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_31"
+            }
+          },
+          {
+            "strategy_id": "strategy_8",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_8"
+            },
+            "limit_conf": {
+              "limit_key": "intercept_{userType}_{userId}",
+              "limit_period": 3600,
+              "limit_count": 1
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_arrive_start",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_4",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_4"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "mutilple_strategy_test",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_1",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_1"
+            },
+            "limit_conf": {
+              "limit_key": "intercept_{userType}_{userId}",
+              "limit_period": 3600,
+              "limit_count": 1
+            }
+          },
+          {
+            "strategy_id": "strategy_7",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_1"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_confirm_get_on",
+        "user_type": "1",
+        "strategy_config": []
+      },
+      {
+        "scene_type": "sfc_driver_register",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_21",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_21"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_invite_succ",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_25",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_25"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_initiate_invitation",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "initiate_invitation_strategy_26",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_26"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_confirm_get_on_car",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "sfc_passenger_confirm_get_on_car",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_get_on_car"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_home_page",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_27",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_27"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_pick_up",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_28",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_28"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_broadcast_order",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_29",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_29"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_listen_order",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_30",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_30"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_driver_bt_popup",
+        "user_type": "1",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_32",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_32"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_bt_popup",
+        "user_type": "2",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_33",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_33"
+            }
+          },
+          {
+            "strategy_id": "strategy_34",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_strategy_34"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_calling_order",
+        "user_type": "2",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_35",
+            "toggles": {
+              "toggle_key": "sfc_passenger_record_protect_guide_switch"
+            }
+          }
+        ]
+      },
+      {
+        "scene_type": "sfc_passenger_order_detail",
+        "user_type": "2",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_36",
+            "toggles": {
+              "toggle_key": "sfc_passenger_record_protect_guide_switch"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "wyc": {
+    "product_id": "0",
+    "product_name": "网约车",
+    "scenes": [
+      {
+        "scene_type": "wyc_passenger_calling_order",
+        "user_type": "2",
+        "strategy_config": [
+          {
+            "strategy_id": "strategy_calling_order_scene_1002",
+            "toggles": {
+              "toggle_key": "safe_intercept_toggle_wyc_passenger_calling_order"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

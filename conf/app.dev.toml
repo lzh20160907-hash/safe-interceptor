@@ -1,0 +1,109 @@
+pid = "var/run/nuwa.pid"
+
+[rpc]
+# http server地址
+http_addr = ":8094"
+# Recieve http request timeout(ms), including the body, default 5000
+http_read_timeout = 5000
+# Keep-alive timeout(ms), default 60000
+http_idle_timeout = 60000
+
+[log]
+file_prefix = "didi"
+dir = "./log"
+level = "info"
+auto_clear = true
+clear_hours = 168
+separate = true
+## 打开脱敏开关，设置慢脱敏阈值
+enable_masking = true
+slow_masking_latency = 2000 # 微秒
+
+[public]
+file_prefix = "public"
+dir = "./log"
+auto_clear = true
+clear_hours = 168
+separate = true
+## 打开脱敏开关，设置慢脱敏阈值
+enable_masking = true
+slow_masking_latency = 2000 # 微秒
+
+disf_path = "./conf/disf.yaml"
+
+[redis]
+auth = "biz-ssp-safe_interceptor@@uuqIqtQ0Fwpg3n4G"
+# pool_size, max_con 根据qps 设置
+pool_size = 100
+max_con = 1000
+#unit ms
+conn_timeout = 2000
+read_timeout = 2000
+write_timeout = 2000
+disf_enable = true
+service_name = "disf!kproxy_safeinterceptor-kproxy"
+
+[ufsRpc]
+disf = "disf!biz-gs-ufs"
+caller = "caller_safe_interceptor"
+[dos]
+disf = "disf!common-plat-public-dos-dos_order"
+caller = "safeinterceptor"
+[baichuan]
+disf = "disf!biz-gs-baichuan-confucius"
+app_id = 5036
+app_key = "43c519d19b6c1966e3f2cee71473fb13"
+[dchat]
+token = "9f783c9c-4d03-4712-a8df-6d079e1c0f57"
+form_url = "http://10.179.127.170:8094/safe/intercept/v1/dc/form/message"
+[defensor]
+disf = "disf!common-plat-defensor-api"
+[passport]
+disf = "disf!common-plat-public-passport"
+getUserinfoByCellRoleUri = "/passport/user/v5/getUserinfoByCellRole"
+getAccountDeleteHistoriesUri = "/passport/user/v5/getAccountDeleteHistories"
+getUserInfoByUidUri = "/passport/user/v5/getUserinfoByUid"
+[uranus]
+disf = "disf!common-plat-public-uranus"
+[fs]
+disf = "disf!esp-safety-plat-server-commander-feature_service"
+uri = "/feature-service/get"
+caller = "safe-interceptor"
+
+# MQ配置
+[CarreraConfig]
+CarreraProxyList = [
+    "100.90.177.35:9613",
+    "100.90.174.56:9613",
+    "100.70.160.59:9613",
+    "100.90.161.32:9613",
+    "100.90.157.34:9613",
+    "100.90.158.18:9613",
+]
+CarreraProxyTimeout  = 50
+CarreraClientRetry  = 2
+CarreraClientTimeout  = 100
+CarreraPoolSize  = 20
+ServiceAlias  = "safe-interceptor"
+RecoverFromDropLog  = false
+RecoverFromDropLogInterval  = "600s"
+LogFileSizeGB = 1
+RecoveryFileSizeGB = 10
+#CsdEnv = "product" #线上
+CsdEnv = "product" #线下
+Enable = true
+[TopicConfig]
+punish_departure_order_tpoic = "punish_departure_order"
+[cluster]
+hne = "hne-v"
+hnf = "hnf-v"
+hne_vip = "hne-v@vip"
+hnf_vip = "hnf-v@vip"
+hbg_vip = "hbg-v@vip"
+hbg = "hbg-v"
+hbh_vip = "hbh-v@vip"
+[datasec]
+app_id = "safety_intercept_system"
+secret_key = "Ksttr5Zcm_yys1Emftu1"
+env = "cn"
+
